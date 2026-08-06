@@ -28,41 +28,98 @@
 
 ## 核心逻辑链
 
+**六个研究阶段，两个决策门，一个反馈回路。**
+
+<p align="center"><strong>锚定 · 解释 · 区分 · 定界 · 展示 · 收敛</strong></p>
+
 ```mermaid
-flowchart LR
-    A["具体对象<br/>与分析层级"] --> B["主流预期<br/>及其有效部分"]
-    B --> C["异常观察、权衡<br/>或竞争解释"]
-    C --> D["现象<br/>发生了什么"]
-    D --> E["机制<br/>为何会发生"]
-    E --> F["条件<br/>何时成立、失效或反转"]
-    F --> G["区分性证据<br/>不同解释各自预测什么"]
-    G --> H["有边界的综合<br/>证据解决了什么"]
-    H --> I["可证伪条件与开放问题<br/>什么会削弱该解释"]
-    I --> J["展示式论文<br/>呈现发现及其边界"]
-    J --> K["新一轮独立审稿<br/>迭代至叙事收敛"]
+flowchart TB
+    subgraph GROUND["01 · 锚定研究对象"]
+        direction LR
+        A(["具体对象<br/>+ 分析层级"]) --> B["主流预期<br/>+ 有效范围"] --> C{{"真实张力<br/>或竞争解释"}}
+    end
+
+    subgraph DEPTH["02 · 构建解释深度"]
+        direction LR
+        D["现象<br/>发生了什么"] --> E["机制<br/>为何会发生"] --> F["条件<br/>何时成立、失效或反转"]
+    end
+
+    subgraph TEST["03 · 迫使不同解释产生分歧"]
+        direction LR
+        G{"不同解释会产生不同预测吗？"}
+        G -->|会| H["区分性检验"] --> I["正向 · 空结果 · 混合 · 反向"]
+        G -->|不会| R["重新设计检验<br/>或把主张降为经验效用"]
+        R -.-> G
+    end
+
+    subgraph BOUND["04 · 为知识划定边界"]
+        direction LR
+        J["有边界的综合<br/>解决 · 保留 · 否定 · 开放"] --> K(["可证伪条件<br/>+ 开放问题"])
+    end
+
+    subgraph DISPLAY["05 · 让推理清晰可见"]
+        direction LR
+        L["展示式论文"] --> M["发现 → 证据 → 解释 → 边界"]
+    end
+
+    subgraph REVIEW["06 · 压力测试并实现收敛"]
+        direction LR
+        N{"新一轮独立审稿"}
+        N -->|连续两轮通过| O(["叙事收敛"])
+        N -->|外部证据阻断| P["停止仅靠文字迭代"]
+        N -->|主要叙事缺陷| Q["重新打开断裂环节"]
+        Q -. 修订后 .-> N
+    end
+
+    GROUND ==> DEPTH ==> TEST ==> BOUND ==> DISPLAY ==> REVIEW
+
+    classDef ground fill:#EAF2FF,stroke:#4F6BED,stroke-width:1.5px,color:#172554;
+    classDef depth fill:#F2EAFE,stroke:#7C3AED,stroke-width:1.5px,color:#3B0764;
+    classDef evidence fill:#E8F7F0,stroke:#16825D,stroke-width:1.5px,color:#064E3B;
+    classDef synthesis fill:#FFF4D6,stroke:#B7791F,stroke-width:1.5px,color:#713F12;
+    classDef writing fill:#FDECEF,stroke:#C2415D,stroke-width:1.5px,color:#831843;
+    classDef review fill:#EEF2F6,stroke:#52606D,stroke-width:1.5px,color:#1F2937;
+    classDef success fill:#DCFCE7,stroke:#15803D,stroke-width:2px,color:#14532D;
+    classDef blocker fill:#FEE2E2,stroke:#B91C1C,stroke-width:1.5px,color:#7F1D1D;
+
+    class A,B,C ground;
+    class D,E,F depth;
+    class G,H,I,R evidence;
+    class J,K synthesis;
+    class L,M writing;
+    class N,Q review;
+    class O success;
+    class P blocker;
+
+    style GROUND fill:#F8FAFF,stroke:#B9CCFF,stroke-width:1px
+    style DEPTH fill:#FCFAFF,stroke:#D8C3FF,stroke-width:1px
+    style TEST fill:#F6FCF9,stroke:#A7E2C8,stroke-width:1px
+    style BOUND fill:#FFFCF3,stroke:#F1D58A,stroke-width:1px
+    style DISPLAY fill:#FFF8FA,stroke:#F2B8C6,stroke-width:1px
+    style REVIEW fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1px
 ```
 
-每一次转折承担不同的科研任务：
+这张图不是单向输送内容的流水线，而是一套论证控制系统。第一个决策门检查严肃的竞争解释能否通过不同预测产生区分性证据；如果不能，就必须重做检验，或把主张收缩为经验效用。第二个决策门把可以通过重写修复的叙事缺陷，与必须依靠实验、实现或作者判断解决的阻断问题分开。
 
-| 阶段 | 操作性问题 | 必须遵守的约束 |
+### 防止浅层写作的五道门
+
+| 关口 | 通过标准 | 失败信号 |
 |---|---|---|
-| 对象与层级 | 研究对象究竟是样本、受试者、数据集、模型、群体、任务还是阶段？ | 不得混淆分析层级。 |
-| 主流预期 | 通常应当发生什么？已有观点在哪些范围内是成立的？ | 以最强且公平的形式呈现已有研究。 |
-| 张力 | 哪个观察、失效模式、权衡关系或替代解释尚未解决？ | 不为制造戏剧性而虚构对立。 |
-| 现象 | 相比什么基线或预期，出现了哪个可测量模式？ | 定位直接证据和适用范围。 |
-| 机制 | 哪个中间过程可能产生该模式？ | 提出可检验路径，而不是用模块名称代替解释。 |
-| 条件 | 在什么可观察状态下，该过程占主导、减弱、消失或反转？ | 证据允许时，把边界转化为预测。 |
-| 区分性证据 | 偏好解释与竞争解释会预测哪些不同结果？ | 实用性提升不等于机制成立。 |
-| 有边界的综合 | 证据解决、保留、否定或尚未决定了什么？ | 结论强度必须匹配研究设计。 |
-| 可证伪条件 | 哪种结果会实质性削弱当前解释？ | 让核心观点始终接受证据检验。 |
+| 锚定 | 具体对象、分析层级、主流预期和真实张力均已明确。 | 论文只有主题或模块，没有可研究的问题。 |
+| 解释 | 现象、机制和条件共同构成可检验过程。 | 模块名称或“更好的特征”正在代替机制。 |
+| 区分 | 竞争解释对应不同可观察结果，并获得公平检验。 | 现有证据只能说明性能发生变化。 |
+| 定界 | 综合明确说明解决、保留、否定、开放和可证伪的部分。 | 结论成为折中句，或强度超过研究设计。 |
+| 收敛 | 独立审稿能够恢复同一主线，剩余阻断项也已正确分类。 | 新一轮修改只是在缺失证据周围轮换近义词。 |
 
-### 三层剥洋葱
+### 深度内核：三层剥洋葱
 
-常说的**现象 → 机制 → 条件**，位于更大的辩证循环之中。
+**现象 → 机制 → 条件**是整套系统内部的解释内核。
 
-- **现象**让论文拥有可研究的对象，而不是只有一个宽泛主题。
-- **机制**通过明确的中间状态解释观察模式如何产生。
-- **条件**界定该解释在何处适用，以及另一种解释可能在何处占主导。
+| 层次 | 必须揭示什么 | 何时失效 |
+|---|---|---|
+| **现象** | 相对某个比较对象或预期出现的可测量模式 | 论文只命名宽泛主题，没有具体观察。 |
+| **机制** | 能够产生该模式的中间过程 | 方法组件被当作自身的解释。 |
+| **条件** | 该过程在何处增强、减弱、消失或反转 | 只罗列局限性，却没有改变任何预测。 |
 
 深度不来自概念层数，而来自每一层都可观察、可质疑，并且对应明确检验。
 

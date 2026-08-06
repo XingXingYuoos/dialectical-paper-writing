@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dialectical Paper Writing"
+  short_description: "Build evidence-bounded research arguments and papers"
+  default_prompt: "Use $dialectical-paper-writing to reconstruct this research paper around a real contradiction, testable mechanisms, boundary conditions, and evidence."

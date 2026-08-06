@@ -28,41 +28,98 @@ The answers become the paper's spine. Language, section order, experiments, and 
 
 ## The core logic chain
 
+**Six movements. Two decision gates. One feedback loop.**
+
+<p align="center"><strong>GROUND · EXPLAIN · DISCRIMINATE · BOUND · DISPLAY · CONVERGE</strong></p>
+
 ```mermaid
-flowchart LR
-    A["Concrete object<br/>and analysis level"] --> B["Dominant expectation<br/>and what it explains"]
-    B --> C["Observed tension,<br/>trade-off, or competing account"]
-    C --> D["Phenomenon<br/>what occurs"]
-    D --> E["Mechanism<br/>how it could occur"]
-    E --> F["Conditions<br/>when it holds, fails, or reverses"]
-    F --> G["Discriminating evidence<br/>which account predicts what"]
-    G --> H["Bounded synthesis<br/>what is resolved"]
-    H --> I["Falsifier and open question<br/>what would weaken the account"]
-    I --> J["Display-first paper<br/>show the finding and its boundary"]
-    J --> K["Fresh reviewer pass<br/>revise until narrative convergence"]
+flowchart TB
+    subgraph GROUND["01 · GROUND THE OBJECT"]
+        direction LR
+        A(["Concrete object<br/>+ analysis level"]) --> B["Dominant expectation<br/>+ valid range"] --> C{{"Real tension<br/>or competing account"}}
+    end
+
+    subgraph DEPTH["02 · BUILD EXPLANATORY DEPTH"]
+        direction LR
+        D["Phenomenon<br/>what occurs"] --> E["Mechanism<br/>how it could occur"] --> F["Conditions<br/>when it holds, fails, or reverses"]
+    end
+
+    subgraph TEST["03 · FORCE THE ACCOUNTS TO DIVERGE"]
+        direction LR
+        G{"Different predictions?"}
+        G -->|yes| H["Discriminating test"] --> I["Positive · null · mixed · reversed"]
+        G -->|no| R["Redesign the test<br/>or narrow the claim to utility"]
+        R -.-> G
+    end
+
+    subgraph BOUND["04 · BOUND THE KNOWLEDGE"]
+        direction LR
+        J["Bounded synthesis<br/>resolved · preserved · rejected · open"] --> K(["Falsifier<br/>+ open question"])
+    end
+
+    subgraph DISPLAY["05 · MAKE THE REASONING VISIBLE"]
+        direction LR
+        L["Display-first manuscript"] --> M["Finding → evidence → interpretation → boundary"]
+    end
+
+    subgraph REVIEW["06 · PRESSURE-TEST AND CONVERGE"]
+        direction LR
+        N{"Fresh reviewer pass"}
+        N -->|two clean passes| O(["Narrative convergence"])
+        N -->|external evidence blocker| P["Stop prose-only iteration"]
+        N -->|major narrative defect| Q["Reopen the broken link"]
+        Q -. after revision .-> N
+    end
+
+    GROUND ==> DEPTH ==> TEST ==> BOUND ==> DISPLAY ==> REVIEW
+
+    classDef ground fill:#EAF2FF,stroke:#4F6BED,stroke-width:1.5px,color:#172554;
+    classDef depth fill:#F2EAFE,stroke:#7C3AED,stroke-width:1.5px,color:#3B0764;
+    classDef evidence fill:#E8F7F0,stroke:#16825D,stroke-width:1.5px,color:#064E3B;
+    classDef synthesis fill:#FFF4D6,stroke:#B7791F,stroke-width:1.5px,color:#713F12;
+    classDef writing fill:#FDECEF,stroke:#C2415D,stroke-width:1.5px,color:#831843;
+    classDef review fill:#EEF2F6,stroke:#52606D,stroke-width:1.5px,color:#1F2937;
+    classDef success fill:#DCFCE7,stroke:#15803D,stroke-width:2px,color:#14532D;
+    classDef blocker fill:#FEE2E2,stroke:#B91C1C,stroke-width:1.5px,color:#7F1D1D;
+
+    class A,B,C ground;
+    class D,E,F depth;
+    class G,H,I,R evidence;
+    class J,K synthesis;
+    class L,M writing;
+    class N,Q review;
+    class O success;
+    class P blocker;
+
+    style GROUND fill:#F8FAFF,stroke:#B9CCFF,stroke-width:1px
+    style DEPTH fill:#FCFAFF,stroke:#D8C3FF,stroke-width:1px
+    style TEST fill:#F6FCF9,stroke:#A7E2C8,stroke-width:1px
+    style BOUND fill:#FFFCF3,stroke:#F1D58A,stroke-width:1px
+    style DISPLAY fill:#FFF8FA,stroke:#F2B8C6,stroke-width:1px
+    style REVIEW fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1px
 ```
 
-Each transition performs a different scientific job:
+The diagram is a control system, not a one-way content conveyor. The first decision gate asks whether serious accounts can produce discriminating evidence by predicting different observations. If they cannot, the test must change or the claim must be narrowed to empirical utility. The second gate separates a repairable narrative defect from an evidence or implementation blocker.
 
-| Stage | Operational question | Required discipline |
+### Five gates against shallow writing
+
+| Gate | Passage criterion | Failure signal |
 |---|---|---|
-| Object and level | What exactly is being studied: sample, subject, dataset, model, group, task, or stage? | Do not mix levels of analysis. |
-| Dominant expectation | What should normally happen, and where is that view already valid? | Represent prior work in its strongest fair form. |
-| Tension | What observation, failure pattern, trade-off, or alternative remains unexplained? | Do not manufacture opposition for drama. |
-| Phenomenon | What measurable pattern occurs, compared with which baseline or expectation? | Locate direct evidence and scope. |
-| Mechanism | What intermediate process could generate that pattern? | Name a testable pathway, not a module label. |
-| Conditions | Under what observable state should the process dominate, weaken, vanish, or reverse? | Turn boundaries into predictions where evidence permits. |
-| Discriminating evidence | What outcomes differ under the preferred and competing accounts? | Utility alone does not establish mechanism. |
-| Bounded synthesis | What does the evidence resolve, preserve, reject, or leave open? | Match conclusion strength to the study design. |
-| Falsifier | Which result would materially weaken the proposed explanation? | Keep the account vulnerable to evidence. |
+| Grounding | The concrete object, analysis level, dominant expectation, and real tension are explicit. | The paper has a topic or module, but no researchable problem. |
+| Explanation | Phenomenon, mechanism, and conditions form a testable process. | A component name or “better features” is standing in for a mechanism. |
+| Discrimination | Competing accounts imply different observable outcomes and receive a fair test. | The evidence shows only that performance changed. |
+| Boundary | The synthesis names what is resolved, preserved, rejected, open, and falsifiable. | The conclusion becomes a compromise sentence or exceeds the design. |
+| Convergence | Fresh reviews recover the same spine; remaining blockers are classified correctly. | More rewriting merely rotates synonyms around missing evidence. |
 
-### The three-layer onion
+### The depth kernel: a three-layer onion
 
-The familiar sequence **phenomenon → mechanism → conditions** sits inside the larger dialectical cycle.
+The sequence **phenomenon → mechanism → conditions** is the explanatory kernel inside the larger system.
 
-- **Phenomenon** gives the paper a researchable object rather than a generic topic.
-- **Mechanism** explains how the observed pattern could arise through explicit intermediate states.
-- **Conditions** establish where that explanation applies and where another account may dominate.
+| Layer | It must reveal | It fails when |
+|---|---|---|
+| **Phenomenon** | A measurable pattern relative to a comparator or expectation | The paper names a broad topic but no specific observation. |
+| **Mechanism** | An intermediate process that could produce the pattern | A method component is presented as its own explanation. |
+| **Conditions** | Where the process strengthens, weakens, disappears, or reverses | Limitations are listed without changing a prediction. |
 
 Depth does not come from adding conceptual layers. It comes from making each layer observable, contestable, and connected to a test.
 

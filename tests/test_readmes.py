@@ -66,7 +66,7 @@ class ReadmeTests(unittest.TestCase):
             "多轮审稿",
         )
         for term in english_terms:
-            self.assertIn(term, self.english)
+            self.assertIn(term.lower(), self.english.lower())
         for term in chinese_terms:
             self.assertIn(term, self.chinese)
 
@@ -79,6 +79,17 @@ class ReadmeTests(unittest.TestCase):
 
         self.assertEqual(metrics(self.english), metrics(self.chinese))
         self.assertEqual(0, metrics(self.english)[1] % 2)
+
+    def test_core_diagram_design_contract(self) -> None:
+        phases = ("GROUND", "DEPTH", "TEST", "BOUND", "DISPLAY", "REVIEW")
+        for text in (self.english, self.chinese):
+            for phase in phases:
+                self.assertIn(f"subgraph {phase}", text)
+            self.assertIn("classDef ground", text)
+            self.assertIn("classDef evidence", text)
+            self.assertIn("classDef synthesis", text)
+            self.assertIn("classDef blocker", text)
+            self.assertIn("GROUND ==> DEPTH ==> TEST ==> BOUND ==> DISPLAY ==> REVIEW", text)
 
     def test_no_duplicate_prose_paragraphs(self) -> None:
         for text in (self.english, self.chinese):

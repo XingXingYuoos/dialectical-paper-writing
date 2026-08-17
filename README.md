@@ -1,30 +1,132 @@
+<p align="center">
+  <img src="assets/social-preview.svg" alt="Dialectical Paper Writing — find where the research argument breaks" width="100%">
+</p>
+
 # Dialectical Paper Writing
 
-**Reconstruct the argument before polishing the prose.**
+<p align="center"><strong>A Codex Skill for academic writing, research reasoning, experiment design, and peer review.</strong></p>
 
-[简体中文](README.zh-CN.md) · English
+<p align="center"><strong>Stop asking AI to polish weak research. Make it find where the argument breaks.</strong></p>
 
-> A strong paper does not win by sounding certain. It lets the reader see a concrete problem, compare serious explanations, inspect the evidence, and understand exactly where the conclusion holds.
+<p align="center">
+  <a href="https://github.com/lijinyang439-arch/dialectical-paper-writing/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/lijinyang439-arch/dialectical-paper-writing/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16825D.svg"></a>
+  <img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-4F6BED.svg">
+  <img alt="English and Chinese" src="https://img.shields.io/badge/docs-English%20%7C%20中文-7C3AED.svg">
+</p>
 
-`dialectical-paper-writing` is an open-source Codex Skill for research design, manuscript construction, deep revision, bilingual academic writing, and iterative peer review. It treats writing as the visible form of research reasoning: the paper must connect its question, mechanism, method, experiments, results, and conclusion through one evidence-bounded chain.
+English · [简体中文](README.zh-CN.md)
 
-It is not a polishing prompt, a contribution generator, or a machine for adding experiments. When the scientific logic is weak, it diagnoses the break before changing the language.
+Most AI writing tools ask, “How can this paragraph sound stronger?” This Skill asks the prior question: **does the evidence actually support the claim?** It diagnoses the broken link before it rewrites the prose.
 
-## Why this Skill exists
+## What it does
+
+- **Diagnoses research logic** across the question, mechanism, method, evidence, and conclusion.
+- **Turns claims into discriminating experiments** instead of defaulting to more ablations.
+- **Reconstructs complete sections** from Introduction through Discussion, not sentence-by-sentence synonyms.
+- **Runs fresh peer-review cycles** until the narrative converges or missing evidence becomes the blocker.
+- **Translates Chinese and English manuscripts** with proposition-, scope-, terminology-, and LaTeX-level fidelity.
+- **Prevents unsupported AI claims** by tracking provenance and evidence status separately.
+
+## Installation: 30-second quick start
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/lijinyang439-arch/dialectical-paper-writing.git
+   cd dialectical-paper-writing
+   ```
+
+2. Copy the Skill into Codex.
+
+   **PowerShell**
+
+   ```powershell
+   Copy-Item -Recurse -Force `
+     .\skills\dialectical-paper-writing `
+     "$HOME\.codex\skills\dialectical-paper-writing"
+   ```
+
+   **macOS or Linux**
+
+   ```bash
+   cp -R skills/dialectical-paper-writing ~/.codex/skills/dialectical-paper-writing
+   ```
+
+3. Start a new Codex task and try:
+
+   ```text
+   Use $dialectical-paper-writing to diagnose the broken links between this paper's
+   research question, mechanism, experiments, results, and conclusion before rewriting it.
+   ```
+
+## Before → After
+
+The example below is an **illustrative reasoning blueprint**, not a claim about completed experiments.
+
+### Without this Skill
+
+```text
+Problem: Existing methods generalize poorly.
+Gap: Few studies examine physiological profiles.
+Therefore: We propose a new model for cross-dataset transfer.
+```
+
+The paragraph sounds plausible, but it never establishes what was observed, which explanations compete, or what result could distinguish them.
+
+### With Dialectical Paper Writing
+
+```text
+Observation
+Transfer performance varies across physiological profiles, even within one dataset.
+
+Competing explanations
+A. Dataset identity drives the transfer failures.
+B. Incomplete coverage of physiological variation drives the transfer failures.
+
+Testable prediction
+If B adds explanatory value, profile similarity should predict transfer variation
+beyond what dataset identity alone predicts.
+
+Discriminating evidence
+Compare the accounts under identical splits, information access, and tuning budgets.
+
+Bounded conclusion
+Claim a profile-related mechanism only if B adds evidence beyond A;
+otherwise report empirical utility without a mechanism claim.
+```
+
+It does not merely rewrite the paragraph. **It reconstructs the scientific argument behind it.** See the complete [input → diagnosis → output example](examples/01_problem_diagnosis/README.md).
+
+## Try it on your paper
+
+| Your task | Ask the Skill to |
+|---|---|
+| Weak motivation | Recover the observation, dominant expectation, and real research tension. |
+| Unclear method contribution | Map every component to its pressure, mechanism, alternative, risk, and test. |
+| Experiment planning | Build the smallest fair test that separates competing explanations. |
+| Full-paper revision | Align Introduction promises, Methods, Results, Discussion, and conclusion boundaries. |
+| Reviewer response | Classify each issue, revise the affected text, and draft an evidence-bounded reply. |
+| Chinese ↔ English | Translate and back-check every proposition, qualifier, term, citation, and LaTeX command. |
+
+Copy-ready prompts are available in [examples/prompts.md](examples/prompts.md).
+
+## Why it is different
+
+| Typical academic-writing prompt | Dialectical Paper Writing |
+|---|---|
+| Optimizes fluency and confidence | Tests whether the argument deserves the claim strength |
+| Treats the paragraph as the unit of work | Treats the claim–evidence relationship as the unit of work |
+| Suggests more experiments | Selects the smallest experiment that distinguishes explanations |
+| Converts gains into contribution language | Separates empirical utility from mechanism evidence |
+| Adds generic limitations | Predicts where the proposed account should weaken, fail, or reverse |
+| Produces one polished draft | Reviews fresh versions until convergence or an external blocker |
+
+## What problem it solves
 
 Many manuscripts are locally fluent and globally disconnected. The Introduction names one gap, the method solves another problem, the experiments report aggregate performance, and the conclusion claims a mechanism that was never tested. More polished sentences cannot repair that structure.
 
-This Skill changes the unit of work from the sentence to the **claim–evidence relationship**. It asks:
-
-- What concrete observation makes the research necessary?
-- Which dominant expectation does that observation strain?
-- What serious alternative could explain the same pattern?
-- Through what process should the proposed account operate?
-- When should that process strengthen, disappear, or reverse?
-- Which result would distinguish the accounts rather than merely show a gain?
-- What is the strongest conclusion the available evidence permits?
-
-The answers become the paper's spine. Language, section order, experiments, and reviewer responses must follow it.
+This Skill changes the unit of work from the sentence to the **claim–evidence relationship**. It asks what concrete observation makes the research necessary, what serious alternative could explain it, which result would distinguish the accounts, and what conclusion the available evidence permits. Those answers become the paper's spine; language, section order, experiments, and reviewer responses must follow it.
 
 ## The core logic chain
 
@@ -312,56 +414,6 @@ The English pass removes literal Chinese syntax, promotional wording, empty conn
 - current venue rules that have not been checked against official sources;
 - evidence for novelty, causality, safety, or generalization that the study did not establish.
 
-## Installation
-
-Copy the Skill directory into a Codex skill-discovery location.
-
-### PowerShell
-
-```powershell
-Copy-Item -Recurse -Force `
-  .\skills\dialectical-paper-writing `
-  "$HOME\.codex\skills\dialectical-paper-writing"
-```
-
-### macOS or Linux
-
-```bash
-cp -R skills/dialectical-paper-writing ~/.codex/skills/dialectical-paper-writing
-```
-
-Start a new Codex task after installation.
-
-## Quick start
-
-Diagnose the paper before rewriting:
-
-```text
-Use $dialectical-paper-writing to identify this paper's concrete object, dominant
-expectation, real tension, strongest competing explanation, mechanism, conditions,
-discriminating evidence, bounded conclusion, and falsifier. Report the broken links
-before proposing revisions.
-```
-
-Rebuild a full manuscript through review convergence:
-
-```text
-Use $dialectical-paper-writing to reconstruct this manuscript around one evidence-bounded
-argument. Align the Introduction promises, method rationale, experiments, Results, and
-Discussion, then run fresh reviewer passes until narrative convergence or an external
-evidence blocker is reached.
-```
-
-Translate with a fidelity back-check:
-
-```text
-Use $dialectical-paper-writing to translate this Chinese section into natural academic
-English. Preserve the proposition set, logic, claim strength, scope, terminology, numbers,
-citations, symbols, and LaTeX. Return only the final English after a fresh source back-check.
-```
-
-More task patterns are available in [examples/prompts.md](examples/prompts.md).
-
 ## Auditable long-form work
 
 Short tasks keep their maps internal. Full-paper, multi-round, or bilingual projects can create `research_writing_output/` with:
@@ -393,8 +445,17 @@ Add `--translation` when bilingual artifacts are required.
 ├── README.zh-CN.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── .github/workflows/tests.yml
+├── assets/
+│   ├── social-preview.svg
+│   └── social-preview.png
 ├── examples/
-│   └── prompts.md
+│   ├── README.md
+│   ├── prompts.md
+│   └── 01_problem_diagnosis/
+│       ├── input.md
+│       ├── analysis.md
+│       └── output.md
 ├── skills/
 │   └── dialectical-paper-writing/
 │       ├── SKILL.md

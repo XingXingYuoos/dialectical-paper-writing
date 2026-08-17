@@ -1,30 +1,132 @@
+<p align="center">
+  <img src="assets/social-preview.svg" alt="辩证式论文写作——找到科研论证断裂的位置" width="100%">
+</p>
+
 # 辩证式论文写作
 
-**先重建论证，再修改语言。**
+<p align="center"><strong>用于学术写作、科研推理、实验设计与同行评审的 Codex Skill。</strong></p>
 
-简体中文 · [English](README.md)
+<p align="center"><strong>别再让 AI 把薄弱的科研逻辑写得更漂亮。先让它找出论证到底断在哪里。</strong></p>
 
-> 好论文不靠表现得确信来赢得读者。它让读者看清一个具体问题，比较有竞争力的解释，核查证据，并准确理解结论在什么范围内成立。
+<p align="center">
+  <a href="https://github.com/lijinyang439-arch/dialectical-paper-writing/actions/workflows/tests.yml"><img alt="测试" src="https://github.com/lijinyang439-arch/dialectical-paper-writing/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-16825D.svg"></a>
+  <img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-4F6BED.svg">
+  <img alt="中英文文档" src="https://img.shields.io/badge/docs-English%20%7C%20中文-7C3AED.svg">
+</p>
 
-`dialectical-paper-writing` 是一个面向科研设计、论文构建、深度修改、中英文学术写作和多轮同行评审的开源 Codex Skill。它把写作视为研究推理的可见形式：研究问题、作用机制、方法、实验、结果和结论必须由同一条受证据约束的逻辑链连接起来。
+[English](README.md) · 简体中文
 
-它不是语言润色提示词，不负责凭空制造贡献，也不会把“增加实验”当作默认答案。科研逻辑存在断点时，它会先指出断点，再处理文字。
+普通 AI 写作工具会问：“怎样让这段话更有说服力？”这个 Skill 会先问：**现有证据真的支持这个主张吗？** 它先定位逻辑断点，再决定如何重写。
 
-## 为什么需要这个 Skill
+## 它能做什么
+
+- **诊断科研逻辑**，检查研究问题、机制、方法、证据与结论是否闭合。
+- **把主张转化为区分性实验**，而不是默认再增加一组消融。
+- **重建完整论文段落与章节**，而不是逐句替换近义词。
+- **执行彼此独立的同行评审循环**，直到叙事收敛或确认缺失证据才是真正阻断项。
+- **处理中英文学术写作与翻译**，逐项保留命题、范围、术语、引用与 LaTeX。
+- **阻止 AI 生成无依据的主张**，把思想来源与证据状态分开记录。
+
+## 安装：30 秒快速开始
+
+1. 克隆仓库：
+
+   ```bash
+   git clone https://github.com/lijinyang439-arch/dialectical-paper-writing.git
+   cd dialectical-paper-writing
+   ```
+
+2. 把 Skill 复制到 Codex。
+
+   **PowerShell**
+
+   ```powershell
+   Copy-Item -Recurse -Force `
+     .\skills\dialectical-paper-writing `
+     "$HOME\.codex\skills\dialectical-paper-writing"
+   ```
+
+   **macOS 或 Linux**
+
+   ```bash
+   cp -R skills/dialectical-paper-writing ~/.codex/skills/dialectical-paper-writing
+   ```
+
+3. 新建一个 Codex 任务并输入：
+
+   ```text
+   使用 $dialectical-paper-writing 先诊断这篇论文的研究问题、机制、实验、
+   结果和结论之间有哪些逻辑断点，再决定如何重写。
+   ```
+
+## 使用前 → 使用后
+
+下面是一个**用于说明推理变化的示例蓝图**，不代表已经完成了相关实验。
+
+### 不使用这个 Skill
+
+```text
+问题：现有方法的泛化能力有限。
+缺口：很少有研究考察生理特征谱。
+因此：我们提出一个用于跨数据集迁移的新模型。
+```
+
+这段话看似合理，却没有说明观察到了什么、哪些解释在竞争，也没有给出能够区分它们的结果。
+
+### 使用 Dialectical Paper Writing
+
+```text
+具体观察
+即使位于同一数据集，不同生理特征谱之间的迁移性能也存在差异。
+
+竞争解释
+A. 迁移失败主要由数据集身份造成。
+B. 迁移失败主要由生理变化覆盖不足造成。
+
+可检验预测
+如果解释 B 提供了额外信息，那么在数据集身份之外，
+特征谱相似度仍应能够预测迁移差异。
+
+区分性证据
+在数据划分、信息访问和调参预算一致的条件下比较两种解释。
+
+有边界的结论
+只有当 B 在 A 之外提供了新增证据时，才能提出与特征谱有关的机制主张；
+否则只能报告经验效用，不能宣称机制已经得到证明。
+```
+
+它不是把原段落写得更漂亮，而是**重建段落背后的科研论证**。查看完整的[输入 → 诊断 → 输出示例](examples/01_problem_diagnosis/README.md)。
+
+## 让它处理你的论文
+
+| 你的任务 | 让 Skill 执行 |
+|---|---|
+| 研究动机薄弱 | 恢复具体观察、主流预期与真实研究张力。 |
+| 方法贡献不清楚 | 把每个组件映射到问题压力、机制、替代方案、风险与检验。 |
+| 规划实验 | 设计能够公平区分竞争解释的最小实验。 |
+| 修改整篇论文 | 对齐引言承诺、方法、结果、讨论与结论边界。 |
+| 回复审稿人 | 分类每项问题、修改对应文本，并撰写受证据约束的回复。 |
+| 中文 ↔ 英文 | 翻译并回查每个命题、限定词、术语、引用与 LaTeX 命令。 |
+
+可直接复制的任务模板见 [examples/prompts.md](examples/prompts.md)。
+
+## 它与普通学术写作提示词有什么不同
+
+| 普通学术写作提示词 | Dialectical Paper Writing |
+|---|---|
+| 优化流畅度与确定语气 | 检查论证是否配得上当前主张强度 |
+| 把段落作为工作单位 | 把主张—证据关系作为工作单位 |
+| 建议增加更多实验 | 选择能够区分竞争解释的最小实验 |
+| 把性能提升包装成贡献 | 区分经验效用与机制证据 |
+| 增加通用局限性 | 预测候选解释会在何处减弱、失效或反转 |
+| 生成一版润色稿 | 对新版本进行独立评审，直至收敛或发现外部阻断项 |
+
+## 它解决什么问题
 
 许多论文局部通顺，整体却没有闭合。引言提出一种缺口，方法处理另一个问题，实验只报告平均性能，结论却宣称证明了尚未检验的机制。句子写得更漂亮，并不能修复这种结构。
 
-这个 Skill 把工作单位从“句子”转向**主张与证据的关系**。它首先追问：
-
-- 哪个具体观察使这项研究成为必要？
-- 这个观察动摇了什么主流预期？
-- 哪种严肃的竞争解释也可能产生相同现象？
-- 所提出的解释通过什么过程发生作用？
-- 该过程在什么条件下增强、消失或反转？
-- 哪个结果能够区分不同解释，而不只是显示性能提升？
-- 现有证据允许得出的最强结论是什么？
-
-这些答案构成论文的论证主轴。语言、章节顺序、实验和审稿回复都必须服从它。
+这个 Skill 把工作单位从“句子”转向**主张与证据的关系**。它追问哪个具体观察使研究成为必要、哪种严肃的竞争解释也可能产生该观察、哪个结果能够区分不同解释，以及现有证据允许得出怎样的结论。这些答案共同构成论文主轴；语言、章节顺序、实验和审稿回复都必须服从它。
 
 ## 核心逻辑链
 
@@ -312,54 +414,6 @@ Skill 按章节承担的科研功能重建论文，而不是把每一节当成�
 - 尚未从官方来源核验的当前投稿规则；
 - 研究本身没有建立的新颖性、因果性、安全性或泛化证据。
 
-## 安装
-
-将 Skill 目录复制到 Codex 可以发现的位置。
-
-### PowerShell
-
-```powershell
-Copy-Item -Recurse -Force `
-  .\skills\dialectical-paper-writing `
-  "$HOME\.codex\skills\dialectical-paper-writing"
-```
-
-### macOS 或 Linux
-
-```bash
-cp -R skills/dialectical-paper-writing ~/.codex/skills/dialectical-paper-writing
-```
-
-安装后新建一个 Codex 任务。
-
-## 快速开始
-
-先诊断论文，再决定是否重写：
-
-```text
-使用 $dialectical-paper-writing 识别这篇论文的具体对象、主流预期、真实张力、
-最强竞争解释、候选机制、适用条件、区分性证据、有边界的结论和可证伪条件。
-先报告逻辑断点，再提出修改方案。
-```
-
-通过多轮审稿重建整篇论文：
-
-```text
-使用 $dialectical-paper-writing 围绕一条受证据约束的核心论证重建这篇论文。
-对齐引言承诺、方法依据、实验、结果与讨论，然后进行彼此独立的审稿轮次，
-直到叙事收敛，或确认剩余问题必须依靠外部证据解决。
-```
-
-完成带忠实性回查的翻译：
-
-```text
-使用 $dialectical-paper-writing 将这段中文翻译为自然的学术英文。
-保留全部命题、逻辑关系、结论强度、适用范围、术语、数值、引用、符号和 LaTeX。
-重新对照中文完成回查后，只输出最终英文。
-```
-
-更多任务模板见 [examples/prompts.md](examples/prompts.md)。
-
 ## 可审计的长任务产物
 
 短任务在内部维护必要映射。整篇论文、多轮审稿或双语项目可以创建 `research_writing_output/`，其中包括：
@@ -391,8 +445,17 @@ python skills/dialectical-paper-writing/scripts/validate_work_product.py \
 ├── README.zh-CN.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── .github/workflows/tests.yml
+├── assets/
+│   ├── social-preview.svg
+│   └── social-preview.png
 ├── examples/
-│   └── prompts.md
+│   ├── README.md
+│   ├── prompts.md
+│   └── 01_problem_diagnosis/
+│       ├── input.md
+│       ├── analysis.md
+│       └── output.md
 ├── skills/
 │   └── dialectical-paper-writing/
 │       ├── SKILL.md

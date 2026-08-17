@@ -70,6 +70,39 @@ class ReadmeTests(unittest.TestCase):
         for term in chinese_terms:
             self.assertIn(term, self.chinese)
 
+    def test_product_value_precedes_method_detail(self) -> None:
+        contracts = (
+            (
+                self.english,
+                "## Installation: 30-second quick start",
+                "## Before → After",
+                "## The core logic chain",
+                "Stop asking AI to polish weak research",
+            ),
+            (
+                self.chinese,
+                "## 安装：30 秒快速开始",
+                "## 使用前 → 使用后",
+                "## 核心逻辑链",
+                "别再让 AI 把薄弱的科研逻辑写得更漂亮",
+            ),
+        )
+        for text, installation, transformation, method, promise in contracts:
+            self.assertLess(text.index(installation), text.index(method))
+            self.assertLess(text.index(transformation), text.index(method))
+            first_screen = "\n".join(text.splitlines()[:140])
+            self.assertIn(promise, first_screen)
+            self.assertIn("$dialectical-paper-writing", first_screen)
+            self.assertIn("examples/01_problem_diagnosis/README.md", first_screen)
+
+    def test_conversion_assets_exist(self) -> None:
+        self.assertTrue((ROOT / "assets" / "social-preview.svg").is_file())
+        self.assertTrue((ROOT / "assets" / "social-preview.png").is_file())
+        self.assertTrue((ROOT / "examples" / "01_problem_diagnosis" / "input.md").is_file())
+        self.assertTrue((ROOT / "examples" / "01_problem_diagnosis" / "analysis.md").is_file())
+        self.assertTrue((ROOT / "examples" / "01_problem_diagnosis" / "output.md").is_file())
+        self.assertTrue((ROOT / ".github" / "workflows" / "tests.yml").is_file())
+
     def test_structural_parity(self) -> None:
         def metrics(text: str) -> tuple[int, int, int]:
             headings = len(re.findall(r"(?m)^#{2,3} ", text))

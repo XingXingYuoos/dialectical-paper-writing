@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Dialectical Paper Writing</title>
+  <desc id="desc">A Codex Skill that finds where a research argument breaks before rewriting the paper.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.58" stop-color="#101a33"/>
+      <stop offset="1" stop-color="#17133b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#4f6bed" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#4f6bed" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#a5b4fc" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#020617" flood-opacity="0.4"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#7183d9"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="640" rx="28" fill="url(#background)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#grid)"/>
+  <circle cx="655" cy="240" r="430" fill="url(#glow)"/>
+
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <rect x="72" y="66" width="156" height="34" rx="17" fill="#4f6bed" fill-opacity="0.16" stroke="#7589f3" stroke-opacity="0.6"/>
+    <circle cx="92" cy="83" r="5" fill="#58d6a9"/>
+    <text x="108" y="89" fill="#c7d2fe" font-size="15" font-weight="700" letter-spacing="1.8">CODEX SKILL</text>
+
+    <text x="72" y="180" fill="#f8fafc" font-size="69" font-weight="800" letter-spacing="1.5">DIALECTICAL</text>
+    <text x="72" y="253" fill="#f8fafc" font-size="69" font-weight="800" letter-spacing="1.5">PAPER WRITING</text>
+
+    <rect x="74" y="289" width="7" height="116" rx="3.5" fill="#58d6a9"/>
+    <text x="102" y="319" fill="#dbe4ff" font-size="21" font-weight="600" letter-spacing="0.4">AI SHOULD NOT MAKE WEAK RESEARCH</text>
+    <text x="102" y="350" fill="#dbe4ff" font-size="21" font-weight="600" letter-spacing="0.4">SOUND STRONGER.</text>
+    <text x="102" y="389" fill="#ffffff" font-size="23" font-weight="750">IT SHOULD FIND WHERE THE ARGUMENT BREAKS.</text>
+
+    <text x="72" y="497" fill="#aab7d8" font-size="17">Academic writing  ·  Research design  ·  Peer review</text>
+    <text x="72" y="530" fill="#7483a7" font-size="15">Evidence-bounded reasoning before prose optimization</text>
+
+    <g filter="url(#shadow)">
+      <rect x="755" y="62" width="457" height="516" rx="24" fill="#111c35" fill-opacity="0.9" stroke="#6476c9" stroke-opacity="0.38"/>
+    </g>
+    <text x="791" y="103" fill="#9eade0" font-size="14" font-weight="700" letter-spacing="2.1">ARGUMENT CONTROL SYSTEM</text>
+
+    <g fill="none" stroke="#7183d9" stroke-width="2" stroke-opacity="0.75" marker-end="url(#arrow)">
+      <path d="M984 161V180"/><path d="M984 233V252"/><path d="M984 305V324"/><path d="M984 377V396"/><path d="M984 449V468"/>
+    </g>
+
+    <g>
+      <rect x="791" y="122" width="385" height="42" rx="10" fill="#152447" stroke="#4f6bed"/>
+      <rect x="791" y="122" width="7" height="42" rx="3.5" fill="#6f86ff"/>
+      <text x="819" y="149" fill="#eef2ff" font-size="18" font-weight="650">QUESTION</text>
+
+      <rect x="791" y="194" width="385" height="42" rx="10" fill="#251d47" stroke="#7c3aed"/>
+      <rect x="791" y="194" width="7" height="42" rx="3.5" fill="#a879ff"/>
+      <text x="819" y="221" fill="#f5f3ff" font-size="18" font-weight="650">COMPETING EXPLANATIONS</text>
+
+      <rect x="791" y="266" width="385" height="42" rx="10" fill="#12372f" stroke="#16825d"/>
+      <rect x="791" y="266" width="7" height="42" rx="3.5" fill="#58d6a9"/>
+      <text x="819" y="293" fill="#ecfdf5" font-size="18" font-weight="650">MECHANISM + CONDITIONS</text>
+
+      <rect x="791" y="338" width="385" height="42" rx="10" fill="#443115" stroke="#b7791f"/>
+      <rect x="791" y="338" width="7" height="42" rx="3.5" fill="#f2bd55"/>
+      <text x="819" y="365" fill="#fffbeb" font-size="18" font-weight="650">DISCRIMINATING EXPERIMENT</text>
+
+      <rect x="791" y="410" width="385" height="42" rx="10" fill="#3d1e2b" stroke="#c2415d"/>
+      <rect x="791" y="410" width="7" height="42" rx="3.5" fill="#ef7891"/>
+      <text x="819" y="437" fill="#fff1f2" font-size="18" font-weight="650">EVIDENCE</text>
+
+      <rect x="791" y="482" width="385" height="54" rx="12" fill="#183a2b" stroke="#2ea66f" stroke-width="1.5"/>
+      <rect x="791" y="482" width="7" height="54" rx="3.5" fill="#58d6a9"/>
+      <text x="819" y="515" fill="#ecfdf5" font-size="18" font-weight="700">BOUNDED CONCLUSION</text>
+    </g>
+
+    <text x="72" y="594" fill="#5f709b" font-size="13" letter-spacing="0.7">github.com/lijinyang439-arch/dialectical-paper-writing</text>
+  </g>
+</svg>

@@ -2,21 +2,34 @@
 
 ## Contents
 
-1. [Operational definition](#operational-definition)
-2. [Provenance and evidence status](#provenance-and-evidence-status)
-3. [Argument construction](#argument-construction)
-4. [Reference-paper fusion](#reference-paper-fusion)
-5. [Phenomenon, mechanism, and conditions](#phenomenon-mechanism-and-conditions)
-6. [Discriminating evidence and synthesis](#discriminating-evidence-and-synthesis)
-7. [Failure modes](#failure-modes)
-8. [Completion test](#completion-test)
+1. [Gate 0: real-demand-first value check](#gate-0-real-demand-first-value-check)
+2. [Operational definition](#operational-definition)
+3. [Provenance and evidence status](#provenance-and-evidence-status)
+4. [Argument construction](#argument-construction)
+5. [Reference-paper fusion](#reference-paper-fusion)
+6. [Phenomenon, mechanism, and conditions](#phenomenon-mechanism-and-conditions)
+7. [Discriminating evidence and synthesis](#discriminating-evidence-and-synthesis)
+8. [Failure modes](#failure-modes)
+9. [Completion test](#completion-test)
+
+## Gate 0: Real-Demand-First Value Check
+
+Before applying dialectical refinement to a paper, verify that the core problem deserves methodological rigor. See [scientific-taste-and-anti-goodhart.md](scientific-taste-and-anti-goodhart.md) for the full Gate 0, AI capability boundary, and Anti-Defensive-Bonsai rules.
+
+Check two prerequisites first:
+
+1. **Real-world demand:** The problem enters from a genuine clinical, scientific, deployment, or high-frequency system pain point—not only from a gap between two prior papers.
+2. **Community core question:** A reviewer outside the narrow sub-niche can state in one sentence which default assumption or unit of analysis is challenged and why it matters to the broader academic community.
+
+**Reject ultra-thin historical incremental residuals** (narrow crevices carved solely between prior papers that solve no real-world pain point and form no persuasive community question). Apply the **No Complexity-Masking Iron Law**: if a premise fails Gate 0, STOP polishing methodology, stacking equations, or adding ablations; flag **`PIVOT / KILL`** and propose problem-level re-anchoring options to the human author instead of disguising thin value with technical complexity.
 
 ## Operational Definition
 
 Treat dialectics as a disciplined comparison of explanations under evidence. Use this sequence:
 
 ```text
-object and level
+Gate 0: real-world demand & community core question (anti-residual veto)
+-> concrete object, analysis level, and ecological prevalence
 -> dominant expectation and its valid domain
 -> observation, counterevidence, trade-off, or competing explanation
 -> process that could generate the different patterns
@@ -70,7 +83,8 @@ Create the following map internally for short tasks or as `dialectical_argument_
 
 | Field | Required content |
 |---|---|
-| Object and scope | Unit, population, dataset, task, stage, and information setting |
+| Gate 0 verdict | Real-world demand, community core question, anti-residual check (`PASS` / `PIVOT` / `KILL`) |
+| Object and scope | Unit, population, ecological prevalence, dataset, task, stage, and information setting |
 | Dominant expectation | Strongest fair version and where it works |
 | Tension | Observation or alternative the expectation does not explain well |
 | Relationship | Conflict, complement, level, condition, transition, trade-off, or unresolved |
@@ -191,6 +205,9 @@ The study therefore establishes [bounded conclusion], not [stronger unsupported 
 
 ## Failure Modes
 
+- Pursuing an ultra-thin historical incremental residual carved solely between prior papers.
+- Masking lack of real value by stacking methodological patches, equations, or defensive ablations.
+- Pruning a real-world phenomenon into a sterile defensive bonsai (tiny ecological coverage) to block edge-case objections.
 - Manufacturing a contradiction to make the story dramatic.
 - Hiding what the dominant account explains correctly.
 - Replacing a mechanism with a method-component name.
@@ -206,7 +223,8 @@ The study therefore establishes [bounded conclusion], not [stronger unsupported 
 
 Do not consider the argument ready until a reader can recover:
 
-1. the concrete object and level;
+0. why the problem passes Gate 0 (real-world demand + community core question, not a thin residual);
+1. the concrete object, analysis level, and ecological prevalence;
 2. the dominant expectation;
 3. the real tension or strongest alternative;
 4. the proposed mechanism;

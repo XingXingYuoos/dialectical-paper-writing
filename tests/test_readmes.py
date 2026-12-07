@@ -163,6 +163,23 @@ class ReadmeTests(unittest.TestCase):
             self.assertLessEqual(len(text.splitlines()), 500)
             self.assertGreaterEqual(len(re.findall(r"(?m)^## ", text)), 12)
 
+    def test_v2_highlights_and_ecosystem_links(self) -> None:
+        shared_tokens = (
+            "v2.0",
+            "Gate 0",
+            "Significance",
+            "Soundness",
+            "XingXingYuoos/dialectical-paper-writing",
+            "XingXingYuoos/academic-visual-craft",
+            "XingXingYuoos/paper-workbench",
+            "scientific-taste-and-anti-goodhart.md",
+            "rebuttal-playbook.md",
+            "--strict-v2",
+        )
+        for text in (self.english, self.chinese):
+            for token in shared_tokens:
+                self.assertIn(token, text)
+
 
 if __name__ == "__main__":
     unittest.main()

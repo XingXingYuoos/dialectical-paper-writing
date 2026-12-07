@@ -27,9 +27,9 @@
   <circle cx="655" cy="240" r="430" fill="url(#glow)"/>
 
   <g font-family="Segoe UI, Inter, Arial, sans-serif">
-    <rect x="72" y="66" width="156" height="34" rx="17" fill="#4f6bed" fill-opacity="0.16" stroke="#7589f3" stroke-opacity="0.6"/>
+    <rect x="72" y="66" width="228" height="34" rx="17" fill="#4f6bed" fill-opacity="0.16" stroke="#7589f3" stroke-opacity="0.6"/>
     <circle cx="92" cy="83" r="5" fill="#58d6a9"/>
-    <text x="108" y="89" fill="#c7d2fe" font-size="15" font-weight="700" letter-spacing="1.8">CODEX SKILL</text>
+    <text x="108" y="89" fill="#c7d2fe" font-size="15" font-weight="700" letter-spacing="1.6">AGENT SKILL · v2.0</text>
 
     <text x="72" y="180" fill="#f8fafc" font-size="69" font-weight="800" letter-spacing="1.5">DIALECTICAL</text>
     <text x="72" y="253" fill="#f8fafc" font-size="69" font-weight="800" letter-spacing="1.5">PAPER WRITING</text>
@@ -39,8 +39,8 @@
     <text x="102" y="350" fill="#dbe4ff" font-size="21" font-weight="600" letter-spacing="0.4">SOUND STRONGER.</text>
     <text x="102" y="389" fill="#ffffff" font-size="23" font-weight="750">IT SHOULD FIND WHERE THE ARGUMENT BREAKS.</text>
 
-    <text x="72" y="497" fill="#aab7d8" font-size="17">Academic writing  ·  Research design  ·  Peer review</text>
-    <text x="72" y="530" fill="#7483a7" font-size="15">Evidence-bounded reasoning before prose optimization</text>
+    <text x="72" y="497" fill="#aab7d8" font-size="16">Gate 0 value check  ·  Anti-Goodhart rigor  ·  Surgical prose  ·  Rebuttal</text>
+    <text x="72" y="530" fill="#7483a7" font-size="15">Real-demand screening and evidence-bounded reasoning before prose polish</text>
 
     <g filter="url(#shadow)">
       <rect x="755" y="62" width="457" height="516" rx="24" fill="#111c35" fill-opacity="0.9" stroke="#6476c9" stroke-opacity="0.38"/>
@@ -54,7 +54,7 @@
     <g>
       <rect x="791" y="122" width="385" height="42" rx="10" fill="#152447" stroke="#4f6bed"/>
       <rect x="791" y="122" width="7" height="42" rx="3.5" fill="#6f86ff"/>
-      <text x="819" y="149" fill="#eef2ff" font-size="18" font-weight="650">QUESTION</text>
+      <text x="819" y="149" fill="#eef2ff" font-size="18" font-weight="650">GATE 0 · REAL QUESTION</text>
 
       <rect x="791" y="194" width="385" height="42" rx="10" fill="#251d47" stroke="#7c3aed"/>
       <rect x="791" y="194" width="7" height="42" rx="3.5" fill="#a879ff"/>
@@ -66,17 +66,17 @@
 
       <rect x="791" y="338" width="385" height="42" rx="10" fill="#443115" stroke="#b7791f"/>
       <rect x="791" y="338" width="7" height="42" rx="3.5" fill="#f2bd55"/>
-      <text x="819" y="365" fill="#fffbeb" font-size="18" font-weight="650">DISCRIMINATING EXPERIMENT</text>
+      <text x="819" y="365" fill="#fffbeb" font-size="18" font-weight="650">PRE-REGISTERED CONTROLS</text>
 
       <rect x="791" y="410" width="385" height="42" rx="10" fill="#3d1e2b" stroke="#c2415d"/>
       <rect x="791" y="410" width="7" height="42" rx="3.5" fill="#ef7891"/>
-      <text x="819" y="437" fill="#fff1f2" font-size="18" font-weight="650">EVIDENCE</text>
+      <text x="819" y="437" fill="#fff1f2" font-size="18" font-weight="650">SIGNIFICANCE VS SOUNDNESS</text>
 
       <rect x="791" y="482" width="385" height="54" rx="12" fill="#183a2b" stroke="#2ea66f" stroke-width="1.5"/>
       <rect x="791" y="482" width="7" height="54" rx="3.5" fill="#58d6a9"/>
       <text x="819" y="515" fill="#ecfdf5" font-size="18" font-weight="700">BOUNDED CONCLUSION</text>
     </g>
 
-    <text x="72" y="594" fill="#5f709b" font-size="13" letter-spacing="0.7">github.com/lijinyang439-arch/dialectical-paper-writing</text>
+    <text x="72" y="594" fill="#5f709b" font-size="13" letter-spacing="0.7">github.com/XingXingYuoos/dialectical-paper-writing</text>
   </g>
 </svg>

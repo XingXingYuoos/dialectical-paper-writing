@@ -1,4 +1,4 @@
 interface:
   display_name: "Dialectical Paper Writing"
-  short_description: "Build evidence-bounded research arguments and papers"
-  default_prompt: "Use $dialectical-paper-writing to reconstruct this research paper around a real contradiction, testable mechanisms, boundary conditions, and evidence."
+  short_description: "Value-first, anti-Goodhart, evidence-bounded academic writing, experiments, and peer review (v2.0)"
+  default_prompt: "Use $dialectical-paper-writing to run a Gate-0 real-demand check, separate Significance from Soundness, guard against defensive-bonsai narrowing, and reconstruct this research paper around testable mechanisms, pre-registered controls, and surgical display-first prose."

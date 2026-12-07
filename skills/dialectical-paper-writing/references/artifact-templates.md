@@ -4,15 +4,17 @@
 
 1. [Source ledger](#source-ledger)
 2. [Dialectical argument map](#dialectical-argument-map)
-3. [Claim-evidence matrix](#claim-evidence-matrix)
-4. [Section blueprints](#section-blueprints)
-5. [Rewrite matrix](#rewrite-matrix)
-6. [Reviewer report](#reviewer-report)
-7. [Revision response](#revision-response)
-8. [Translation artifacts](#translation-artifacts)
-9. [Final audit](#final-audit)
+3. [Experiment guardrail](#experiment-guardrail)
+4. [Claim-evidence matrix](#claim-evidence-matrix)
+5. [Section blueprints](#section-blueprints)
+6. [Rewrite matrix](#rewrite-matrix)
+7. [Reviewer report](#reviewer-report)
+8. [Revision response](#revision-response)
+9. [Rebuttal package](#rebuttal-package)
+10. [Translation artifacts](#translation-artifacts)
+11. [Final audit](#final-audit)
 
-Use these templates for long-form or multi-round tasks. Adapt rows to the project, but preserve the scientific function of each field.
+Use these templates for long-form or multi-round tasks. Adapt rows to the project, but preserve the scientific function and heading names of each field so `validate_work_product.py` can verify the package cleanly.
 
 ## Source Ledger
 
@@ -44,11 +46,19 @@ Save as `research_writing_output/dialectical_argument_map.md`.
 ```markdown
 # Dialectical Argument Map
 
+## Gate 0 Value Check
+
+- Real-world demand / pain point:
+- Community core question (one sentence for non-specialists):
+- Anti-residual check (not an ultra-thin gap between prior papers):
+- Ecological prevalence / coverage baseline:
+- Gate 0 verdict: PASS / PIVOT / KILL
+
 ## Object and Scope
 
 - Object/unit:
 - Population, dataset, task, or domain:
-- Stage and information setting:
+- Stage and information setting (training vs. inference):
 - Current evidence boundary:
 
 ## Dominant Expectation
@@ -86,6 +96,50 @@ Save as `research_writing_output/dialectical_argument_map.md`.
 - Tested scope:
 - Remaining alternative:
 - Falsifier or required future evidence:
+```
+
+## Experiment Guardrail
+
+Save as `research_writing_output/experiment_guardrail.md` (required for `--route experiment`).
+
+```markdown
+# Experiment Guardrail
+
+## Gate 0 Value Check
+
+- Real-world demand / pain point:
+- Community core question:
+- Anti-residual verdict: PASS / PIVOT / KILL
+- Fail-fast cheap falsification gate (compute & target time):
+
+## Hypothesis-Experiment-Decision Matrix
+
+| Hypothesis / Competing accounts | Minimum discriminating test | Metric & ecological coverage | HARD GO | PIVOT | HARD KILL |
+|---|---|---|---|---|---|
+
+## Data Funnel and Ecological Coverage
+
+| Step | Filtering / deduplication rule | Removed count | Retained count (`n`) | Share of raw population (`%`) |
+|---|---|---|---|---|
+
+## Pre-Emptive Controls
+
+- Confounder-decoupling orthogonal arm:
+- Structural negative control (expected Delta ~ 0):
+- Selectivity / complementarity control (zero harm on clean inputs):
+- Closed-loop diagnostic re-measurement:
+
+## Raw-Sample and Parser Audit
+
+- Random + extreme/error sample inspection status:
+- Parser failure / invalid-output rate:
+- Anomalous jump audit (bug/leakage check):
+
+## Protocol and Compliance Guardrails
+
+- Training-time vs. inference-time naming separation:
+- Partitioning / per-fold isolation / hash verification:
+- DUA / privacy compliance (local-only vs. authorized API):
 ```
 
 ## Claim-Evidence Matrix
@@ -149,6 +203,12 @@ Save each round as `research_writing_output/review_cycles/round_XX/reviewer_repo
 
 ## Overall Assessment
 
+## Significance vs Soundness
+
+- Significance verdict (real demand, ecological coverage, community core question):
+- Soundness verdict (controls, leakage, statistics, protocol fidelity):
+- Anti-defensive-bonsai & critique-inflation check:
+
 ## Strengths
 
 ## Fatal Issues
@@ -178,7 +238,7 @@ Save each round as `research_writing_output/review_cycles/round_XX/reviewer_repo
 ## Translation Verdict
 ```
 
-Omit empty issue categories only after the corresponding audit has run.
+Omit empty optional issue categories only after the corresponding audit has run.
 
 ## Revision Response
 
@@ -187,8 +247,8 @@ Save each round as `research_writing_output/review_cycles/round_XX/revision_resp
 ```markdown
 # Revision Response
 
-| Issue ID | Diagnosis | Decision | Action | Location | Evidence/source | Claim change | Status |
-|---|---|---|---|---|---|---|---|
+| Issue ID | Dimension | Diagnosis | Decision | Action | Location | Evidence/source | Claim change | Status |
+|---|---|---|---|---|---|---|---|---|
 
 ## Logic Changes
 
@@ -199,6 +259,38 @@ Save each round as `research_writing_output/review_cycles/round_XX/revision_resp
 
 | Item | Why prose cannot solve it | Required input | Effect on verdict |
 |---|---|---|---|
+```
+
+## Rebuttal Package
+
+Save under `research_writing_output/` for `--route rebuttal`.
+
+### `rebuttal_matrix.md`
+
+```markdown
+# Rebuttal Issue Matrix
+
+## Issue Triage Ledger
+
+| Issue ID | Reviewers | Dimension | Severity | Core objection | Decision | Target response | Status |
+|---|---|---|---|---|---|---|---|
+
+## Shared Experiments and Controls
+
+| Table ID | Reviewers addressed | Experiment / control | Metric (Mean ± 95% CI / SD) | Protocol / scope | Raw-sample audit |
+|---|---|---|---|---|---|
+```
+
+### `rebuttal_response.md`
+
+```markdown
+# Rebuttal Response Draft
+
+## Global Response
+
+## Reviewer Responses
+
+## Manuscript Changes
 ```
 
 ## Translation Artifacts
@@ -250,11 +342,12 @@ Save as `research_writing_output/final_audit.md`.
 - Provenance preserved:
 - Evidence status preserved:
 - No invented results or citations:
-- Training/inference assumptions explicit:
-- Leakage and fairness checked:
+- Training/inference assumptions and naming explicit:
+- Leakage, raw-sample parsing, and DUA/privacy checked:
 
 ## Argument Closure
 
+- Gate 0 value check passed (not an ultra-thin residual):
 - Object and expectation recoverable:
 - Real tension or alternative represented:
 - Mechanism and conditions testable:
@@ -262,13 +355,20 @@ Save as `research_writing_output/final_audit.md`.
 - Discussion returns to the opening puzzle:
 - Bounded synthesis and falsifier visible:
 
+## Anti-Goodhart and Ecological Audit
+
+- Significance and Soundness verdicts kept separate:
+- Data funnel and ecological coverage verified (no defensive bonsai):
+- No technical complexity masking weak problem value:
+- Author sovereignty tradeoffs logged and approved:
+
 ## Display-First Language
 
 - Core findings and evidence lead:
-- Empty defense and repeated disclaimers removed:
-- Hedge stacks removed:
-- Concrete boundaries preserved:
-- No unsupported claim strengthening:
+- Concrete physical/behavioral mechanisms replace hollow abstract nouns:
+- Abstract within venue budget (2-3 contrast numbers, zero engineering defenses):
+- AI-template openers, empty defense, and hedge stacks removed:
+- Concrete boundaries preserved without unsupported claim strengthening:
 
 ## Translation Integrity
 

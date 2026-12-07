@@ -28,10 +28,39 @@ BASE_FILES = {
     ),
 }
 
+STRICT_V2_BASE_HEADINGS = {
+    "dialectical_argument_map.md": ("gate 0 value check",),
+    "final_audit.md": ("anti-goodhart and ecological audit",),
+}
+
 REWRITE_FILES = {
     "claim_evidence_matrix.md": ("claim-evidence matrix",),
     "section_blueprints.md": ("section blueprints", "introduction promises"),
     "rewrite_matrix.md": ("rewrite matrix",),
+}
+
+EXPERIMENT_FILES = {
+    "experiment_guardrail.md": (
+        "gate 0 value check",
+        "hypothesis-experiment-decision matrix",
+        "data funnel and ecological coverage",
+        "pre-emptive controls",
+        "raw-sample and parser audit",
+        "protocol and compliance guardrails",
+    ),
+}
+
+REBUTTAL_FILES = {
+    "source_ledger.md": ("source and provenance", "epistemic status"),
+    "rebuttal_matrix.md": (
+        "issue triage ledger",
+        "shared experiments and controls",
+    ),
+    "rebuttal_response.md": (
+        "global response",
+        "reviewer responses",
+        "manuscript changes",
+    ),
 }
 
 REVIEW_HEADINGS = (
@@ -43,6 +72,8 @@ REVIEW_HEADINGS = (
     "narrative verdict",
     "submission verdict",
 )
+
+STRICT_V2_REVIEW_HEADINGS = ("significance vs soundness",)
 
 RESPONSE_HEADINGS = ("revision response", "deferred or evidence-blocked items")
 
@@ -81,7 +112,7 @@ def require_file(root: Path, relative: str, headings: tuple[str, ...], errors: l
             errors.append(f"{relative}: missing heading '{heading}'")
 
 
-def validate_reviews(root: Path, minimum: int, errors: list[str]) -> None:
+def validate_reviews(root: Path, minimum: int, strict_v2: bool, errors: list[str]) -> None:
     rounds_root = root / "review_cycles"
     if not rounds_root.is_dir():
         errors.append("missing directory: review_cycles")
@@ -91,6 +122,10 @@ def validate_reviews(root: Path, minimum: int, errors: list[str]) -> None:
     if len(rounds) < minimum:
         errors.append(f"review_cycles: expected at least {minimum} round(s), found {len(rounds)}")
 
+    required_review_headings = REVIEW_HEADINGS + (
+        STRICT_V2_REVIEW_HEADINGS if strict_v2 else ()
+    )
+
     for round_path in rounds:
         prefix = round_path.relative_to(root).as_posix()
         report = round_path / "reviewer_report.md"
@@ -99,7 +134,7 @@ def validate_reviews(root: Path, minimum: int, errors: list[str]) -> None:
             errors.append(f"missing file: {prefix}/reviewer_report.md")
         else:
             actual = normalized_headings(report)
-            for heading in REVIEW_HEADINGS:
+            for heading in required_review_headings:
                 if heading not in actual:
                     errors.append(f"{prefix}/reviewer_report.md: missing heading '{heading}'")
         if not response.is_file():
@@ -116,12 +151,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("root", type=Path, help="research_writing_output directory")
     parser.add_argument(
         "--route",
-        choices=("diagnose", "rewrite", "review", "full"),
+        choices=("diagnose", "experiment", "rewrite", "review", "rebuttal", "full"),
         default="full",
         help="artifact set to validate",
     )
     parser.add_argument("--translation", action="store_true", help="require translation artifacts")
     parser.add_argument("--min-review-rounds", type=int, default=2)
+    parser.add_argument(
+        "--strict-v2",
+        action="store_true",
+        help="require v2.0 Gate 0, Significance vs Soundness, and Anti-Goodhart audit headings",
+    )
     return parser.parse_args()
 
 
@@ -137,15 +177,24 @@ def main() -> int:
         print("ERROR: --min-review-rounds must be at least 1", file=sys.stderr)
         return 2
 
-    for relative, headings in BASE_FILES.items():
-        require_file(root, relative, headings, errors)
+    if args.route == "rebuttal":
+        for relative, headings in REBUTTAL_FILES.items():
+            require_file(root, relative, headings, errors)
+    else:
+        for relative, headings in BASE_FILES.items():
+            extra = STRICT_V2_BASE_HEADINGS.get(relative, ()) if args.strict_v2 else ()
+            require_file(root, relative, headings + extra, errors)
+
+    if args.route == "experiment":
+        for relative, headings in EXPERIMENT_FILES.items():
+            require_file(root, relative, headings, errors)
 
     if args.route in {"rewrite", "full"}:
         for relative, headings in REWRITE_FILES.items():
             require_file(root, relative, headings, errors)
 
     if args.route in {"review", "full"}:
-        validate_reviews(root, args.min_review_rounds, errors)
+        validate_reviews(root, args.min_review_rounds, args.strict_v2, errors)
 
     if args.translation:
         for name, headings in TRANSLATION_FILES.items():
@@ -159,7 +208,7 @@ def main() -> int:
 
     print(
         f"Validation passed: {root} "
-        f"(route={args.route}, translation={args.translation})"
+        f"(route={args.route}, translation={args.translation}, strict_v2={args.strict_v2})"
     )
     return 0
 

@@ -3,12 +3,14 @@
 ## Contents
 
 1. [Independent review stance](#independent-review-stance)
-2. [Review dimensions](#review-dimensions)
-3. [Severity classes](#severity-classes)
-4. [Review cycle](#review-cycle)
-5. [Revision response](#revision-response)
-6. [Convergence rules](#convergence-rules)
-7. [Reviewer-report contract](#reviewer-report-contract)
+2. [Separating significance from soundness](#separating-significance-from-soundness)
+3. [Anti-Goodhart and critique-inflation brake](#anti-goodhart-and-critique-inflation-brake)
+4. [Review dimensions](#review-dimensions)
+5. [Severity classes](#severity-classes)
+6. [Review cycle](#review-cycle)
+7. [Revision response and rebuttals](#revision-response-and-rebuttals)
+8. [Convergence rules](#convergence-rules)
+9. [Reviewer-report contract](#reviewer-report-contract)
 
 ## Independent Review Stance
 
@@ -24,97 +26,116 @@ Keep three verdicts separate:
 
 Never improve the submission verdict merely because the prose became persuasive.
 
+## Separating Significance From Soundness
+
+Respect AI's asymmetric scientific analysis boundary ([scientific-taste-and-anti-goodhart.md](scientific-taste-and-anti-goodhart.md)): **AI is a reliable Soundness Checker, not a reliable Significance or Taste Compass.**
+
+Every review round must evaluate and report two axes separately:
+
+| Axis | Core question | Typical defects |
+|---|---|---|
+| **Significance** | Does the problem enter from real-world demand and pose a persuasive core question to the target community, with meaningful ecological prevalence? | Ultra-thin historical incremental residual; complexity masking thin value; defensive bonsai pruning that shrinks real-world coverage to a sterile edge case. |
+| **Soundness** | Are assumptions, splits, controls, metrics, statistical units, raw-sample parsing, and claim bounds internally valid? | Data leakage, unfair baselines, confounded dual-variable metrics, missing negative/selectivity controls, code–prose mismatch, overclaimed verbs. |
+
+Never conflate a polished soundness score with genuine scientific significance, and never approve a soundness patch that quietly destroys ecological coverage or core significance.
+
+## Anti-Goodhart and Critique-Inflation Brake
+
+Iterative LLM self-review suffers from **critique inflation** (generating marginal objections out of review obligation) and **Goodhart collapse** (optimizing for simulated reviewer scores until defenses become thick while scientific tension and ecological scope flatten).
+
+Enforce three brakes in every review cycle:
+
+1. **Gate 0 veto check:** If the core premise turns out to be an ultra-thin historical incremental residual, STOP recommending methodological patches or extra ablations; flag `PIVOT / KILL` and hand problem-level re-anchoring to the human author.
+2. **Ecological coverage audit (Anti-Defensive-Bonsai):** Before recommending any new filter, exclusion rule, or scope restriction, audit its ecological coverage cost. Prefer orthogonal control arms and honest scope boundaries over deleting realistic cases.
+3. **Human sovereignty stop rule:** Halt automatic narrowing whenever a revision trades away real-world demand, ecological prevalence, or core scientific framing, and present the explicit tradeoff to the human author.
+
 ## Review Dimensions
 
 Audit:
 
-1. **Research question:** Is there a real puzzle or capability pressure?
-2. **Originality:** Is the contribution more than renamed or concatenated known components?
-3. **Dialectical integrity:** Are competing explanations represented fairly?
-4. **Method necessity:** Does each component solve a distinct, relevant problem?
-5. **Soundness:** Are definitions, assumptions, mathematics, and implementation consistent?
-6. **Evidence:** Does every major claim map to a valid test?
-7. **Fairness:** Are baselines, information, data, compute, and tuning budgets comparable?
-8. **Leakage:** Are partitioning, preprocessing, model selection, and test-time access valid?
-9. **Interpretation:** Are utility, association, mechanism, and causality distinguished?
-10. **Scope:** Are datasets, subjects, populations, tasks, stages, and failure regions explicit?
-11. **Reproducibility:** Can an informed reader reconstruct training and evaluation?
-12. **Writing:** Can a reviewer recover the paper's argument without guessing?
-13. **Venue fit:** Are format, page budget, anonymity, disclosures, and current official rules satisfied?
-14. **Ethics and safety:** Are clinical or deployment implications bounded by evidence?
+1. **Gate 0 value and ecological relevance:** Does the problem enter from real-world demand and pose a persuasive community core question, rather than an ultra-thin residual or defensive bonsai?
+2. **Research question:** Is there a real puzzle or capability pressure?
+3. **Originality:** Is the contribution more than renamed or concatenated known components?
+4. **Dialectical integrity:** Are competing explanations represented fairly?
+5. **Method necessity:** Does each component solve a distinct, relevant problem without masking thin value with complexity?
+6. **Soundness:** Are definitions, assumptions, mathematics, protocol naming (training vs. inference), and implementation consistent?
+7. **Evidence and pre-emptive controls:** Does every major claim map to a valid discriminating test, including confounder-decoupling, structural negative, and selectivity controls where applicable?
+8. **Fairness:** Are baselines, information, data, compute, and tuning budgets comparable?
+9. **Leakage and data governance:** Are partitioning, per-fold preprocessing, model selection, test-time access, raw-sample parsing, and DUA/privacy rules valid?
+10. **Interpretation:** Are utility, association, mechanism, and causality distinguished?
+11. **Scope:** Are datasets, subjects, data funnel coverage, populations, tasks, stages, and failure regions explicit?
+12. **Reproducibility:** Can an informed reader reconstruct training and evaluation?
+13. **Writing taste:** Can a reviewer recover the argument without wading through AI templates, abstract noun stacks, or defensive padding?
+14. **Venue fit, ethics, and safety:** Are format, page/abstract budgets, anonymity, disclosures, and clinical/deployment implications bounded by evidence?
 
-Point to the paragraph, equation, table, figure, experiment, or code location responsible for each issue.
+Point to the exact paragraph, equation, table, figure, experiment, or code location responsible for each issue.
 
 ## Severity Classes
 
 | Class | Meaning | Typical action |
 |---|---|---|
-| `FATAL` | The central claim is invalid, unsupported, leaked, or contradicted by implementation | Redesign, obtain evidence, or replace the claim |
-| `MAJOR` | A decision-relevant logic, evidence, baseline, reproducibility, or scope defect | Structural revision or targeted experiment |
+| `FATAL` | The central premise fails Gate 0, or the central claim is invalid, unsupported, leaked, or contradicted by implementation | `PIVOT / KILL`, redesign, obtain evidence, or replace the claim |
+| `MAJOR` | A decision-relevant logic, evidence, control, baseline, ecological-coverage, reproducibility, or scope defect | Structural revision, orthogonal control, or targeted experiment |
 | `MINOR` | Local clarity, terminology, reporting, or secondary-analysis issue | Local correction |
-| `EXPRESSION` | Meaning is valid but wording or organization obscures it | Direct rewrite |
+| `EXPRESSION` | Meaning is valid but wording, AI boilerplate, or organization obscures it | Direct rewrite |
 | `EXTERNAL-EVIDENCE` | Prose cannot solve the issue without new data, computation, author decision, or policy input | Record the blocker and required input |
 
-Do not label a missing mechanism experiment as a wording issue. Do not demand a new experiment when a claim downgrade fully resolves the mismatch.
+Do not label a missing mechanism experiment as a wording issue. Do not demand a new experiment when a direct claim downgrade resolves the mismatch.
 
 ## Review Cycle
 
 For each round:
 
 1. freeze the current manuscript version;
-2. summarize the paper in four to six sentences from the draft alone;
-3. compare that summary with the intended argument;
-4. audit all review dimensions;
-5. test the phenomenon-mechanism-conditions chain and competing predictions;
-6. classify issues by severity;
-7. write a reviewer report;
-8. create a revision response mapping each issue to action, location, evidence, or downgrade;
-9. rebuild affected sections from their blueprints;
-10. run fidelity checks when bilingual;
-11. run final display-first language cleanup;
-12. begin the next review from the revised draft rather than the previous report.
+2. run the Gate 0 value and ecological-coverage check;
+3. summarize the paper in four to six sentences from the draft alone;
+4. compare that summary with the intended argument;
+5. audit all review dimensions while separating `Significance` from `Soundness`;
+6. test the phenomenon–mechanism–conditions chain and competing predictions;
+7. classify issues by severity and check every proposed fix for defensive-bonsai or critique-inflation risk;
+8. write a reviewer report;
+9. create a revision response mapping each issue to action, location, evidence, or downgrade;
+10. rebuild affected sections from their blueprints;
+11. run fidelity checks when bilingual;
+12. run final display-first surgical cleanup;
+13. begin the next review from the revised draft rather than the previous report.
 
-For substantive full-paper work, run at least two review passes. Stop automatic rewriting after four rounds without new evidence; report the repeated blocker instead of generating stylistic variants.
+For substantive full-paper work, run at least two review passes. Stop automatic rewriting after four rounds without new evidence; report the repeated blocker instead of generating stylistic variants or inflating caveats.
 
-## Revision Response
+## Revision Response and Rebuttals
 
 Use one row per decision-relevant comment:
 
-| Review issue | Agreement or diagnosis | Action | Manuscript location | Evidence/source | Claim change | Status |
-|---|---|---|---|---|---|---|
+| Review issue | Dimension | Agreement or diagnosis | Action | Manuscript location | Evidence/source | Claim change | Status |
+|---|---|---|---|---|---|---|---|
 
 Actions may be:
 
-- revise the argument;
-- correct implementation or reporting;
-- add a targeted experiment;
+- revise the argument or re-anchor the problem (with author sign-off);
+- correct implementation, parser, or reporting;
+- add a targeted discriminating experiment or orthogonal control;
 - replace an unfair comparison;
 - narrow or remove a claim;
 - state a concrete boundary;
-- reject the comment with evidence;
+- reject the comment with evidence (including rejecting defensive-bonsai deletions);
 - defer because evidence or author input is missing.
 
-Do not answer a methodological objection with “we clarified the text” unless the method was already valid and only its description was unclear.
+Do not answer a methodological objection with "we clarified the text" unless the method was already valid and only its description was unclear.
 
-In reviewer-facing prose, use:
-
-```text
-concern -> action -> evidence -> exact manuscript change -> remaining boundary
-```
-
-Avoid emotional defense, excessive gratitude, or claims that a revision “fully addresses” an issue without showing how.
+For live peer-review rebuttals (OpenReview, ACL, NeurIPS, ICLR, ICML, AAAI, journals), follow [rebuttal-playbook.md](rebuttal-playbook.md).
 
 ## Convergence Rules
 
 Consider the narrative converged only when:
 
+- Gate 0 passes and ecological coverage remains intact (no silent defensive-bonsai collapse);
 - two consecutive fresh reviews identify no unresolved fatal or major narrative defect;
 - a reviewer can recover the puzzle, mechanism, conditions, method, evidence, and bounded conclusion;
 - every major claim has evidence or explicit hypothesis status;
 - the strongest alternative and a falsifier remain visible;
 - Introduction promises match Results tests and Discussion closure;
 - closest-work descriptions and terminology are accurate;
-- the final text passes display-first cleanup;
+- the final text passes display-first surgical cleanup;
 - translation passes a fresh source back-check when applicable;
 - remaining blockers require external evidence, implementation work, policy resolution, or an author decision.
 
@@ -122,14 +143,15 @@ Convergence does not mean likely acceptance. Report narrative and submission ver
 
 Stop prose-only iteration when:
 
+- Gate 0 flags a thin residual that requires human re-anchoring or termination;
 - the same major issue survives two rounds for the same reason;
 - the missing element is an experiment, code correction, source, or author choice;
-- another rewrite would only change synonyms or sentence order;
+- another rewrite would only rotate synonyms or add defensive padding (critique inflation);
 - venue rules or page limits require a user decision.
 
 ## Reviewer-Report Contract
 
-Use this structure:
+Use this structure (keep core headings intact for `validate_work_product.py`; include `## Significance vs Soundness` for v2 audits and `--strict-v2`):
 
 ```markdown
 # Reviewer Report
@@ -137,6 +159,8 @@ Use this structure:
 ## Summary
 
 ## Overall Assessment
+
+## Significance vs Soundness
 
 ## Strengths
 
@@ -161,4 +185,4 @@ Use this structure:
 ## Translation Verdict
 ```
 
-Omit empty categories. Never invent an official score scale. When a target venue is named, verify current official guidance before representing the review as venue-specific.
+Omit empty optional categories only after running the corresponding audit. Never invent an official score scale. When a target venue is named, verify current official guidance before representing the review as venue-specific.

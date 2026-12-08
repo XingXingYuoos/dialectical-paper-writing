@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t-dpw-dark d-dpw-dark">
+  <title id="t-dpw-dark">Dialectical Paper Writing</title>
+  <desc id="d-dpw-dark">Find where the argument breaks — Gate-0 Value Veto, Anti-Goodhart Guardrails &amp; Surgical Rebuttals</desc>
+  <defs>
+    <clipPath id="clip-dpw-dark">
+      <rect x="0" y="0" width="1280" height="380" rx="24" ry="24"/>
+    </clipPath>
+    
+    <linearGradient id="bg-dpw-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="56%" stop-color="#050608"/>
+      <stop offset="100%" stop-color="#0A0B0F"/>
+    </linearGradient>
+    <radialGradient id="spot-dpw-dark" cx="640" cy="0" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.075"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="catch-dpw-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tcatch-dpw-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="sp-dpw-dark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5F5F7" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#F5F5F7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F5F5F7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sa-dpw-dark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2997FF" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#2997FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2997FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sf-dpw-dark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#86868B" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#86868B" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#86868B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#clip-dpw-dark)">
+    <rect width="1280" height="380" fill="url(#bg-dpw-dark)"/>
+    <rect width="1280" height="380" fill="url(#spot-dpw-dark)"/>
+
+    <!-- Subtle 3+7 Optical Resonance Filaments -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M 60 385 C 350 274, 660 138, 1040 -22" stroke="url(#sp-dpw-dark)" stroke-width="2.1"/>
+      <path d="M 124 396 C 420 286, 735 152, 1125 -14" stroke="url(#sp-dpw-dark)" stroke-width="1.5"/>
+      <path d="M 192 402 C 495 296, 820 168, 1220 -2" stroke="url(#sa-dpw-dark)" stroke-width="1.3"/>
+      <path d="M 670 398 C 890 274, 1070 158, 1300 22" stroke="url(#sf-dpw-dark)" stroke-width="0.9"/>
+      <path d="M 730 402 C 940 286, 1115 178, 1320 62" stroke="url(#sf-dpw-dark)" stroke-width="0.85"/>
+      <path d="M 792 404 C 992 298, 1160 202, 1338 106" stroke="url(#sf-dpw-dark)" stroke-width="0.8"/>
+      <path d="M 856 404 C 1044 312, 1200 228, 1348 152" stroke="url(#sf-dpw-dark)" stroke-width="0.75"/>
+      <path d="M 920 404 C 1094 326, 1236 256, 1354 202" stroke="url(#sf-dpw-dark)" stroke-width="0.7"/>
+    </g>
+
+    <line x1="354" y1="56" x2="354" y2="324" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Left Tailored Emblem -->
+    <g>
+      <rect x="48" y="58" width="266" height="264" rx="20" fill="#0F1014" stroke="#FFFFFF" stroke-opacity="0.085" stroke-width="1"/>
+      <line x1="181" y1="116" x2="181" y2="274" stroke="#86868B" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 3"/>
+            <rect x="64" y="82" width="234" height="34" rx="10" fill="#16181F"/><circle cx="80" cy="99" r="3.5" fill="#2997FF"/><text x="94" y="103" fill="#86868B" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10">00</text><text x="116" y="103" fill="#F5F5F7" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10.5" font-weight="600">GATE 0 · VALUE</text>      <rect x="64" y="126" width="234" height="34" rx="10" fill="#16181F"/><circle cx="80" cy="143" r="3.5" fill="#AE8EFF"/><text x="94" y="147" fill="#86868B" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10">01</text><text x="116" y="147" fill="#F5F5F7" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10.5" font-weight="600">COMPETING ACCOUNTS</text>      <rect x="64" y="170" width="234" height="34" rx="10" fill="#16181F"/><circle cx="80" cy="187" r="3.5" fill="#34D399"/><text x="94" y="191" fill="#86868B" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10">02</text><text x="116" y="191" fill="#F5F5F7" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10.5" font-weight="600">MECHANISM + SCOPE</text>      <rect x="64" y="214" width="234" height="34" rx="10" fill="#16181F"/><circle cx="80" cy="231" r="3.5" fill="#F3B652"/><text x="94" y="235" fill="#86868B" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10">03</text><text x="116" y="235" fill="#F5F5F7" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10.5" font-weight="600">PRE-EMPTIVE CONTROLS</text>      <rect x="64" y="258" width="234" height="34" rx="10" fill="#16181F"/><circle cx="80" cy="275" r="3.5" fill="#3ECAE8"/><text x="94" y="279" fill="#86868B" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10">04</text><text x="116" y="279" fill="#F5F5F7" font-family="'Fragment Mono', ui-monospace, monospace" font-size="10.5" font-weight="600">BOUNDED CLAIM</text>
+    </g>
+
+    <!-- Right Editorial Typography & Concentric Bento Tray -->
+    <g>
+      <circle cx="401" cy="80" r="3.5" fill="#2997FF"/>
+      <text x="415" y="84" fill="#98989D" font-family="'Fragment Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="2.2">AGENT SKILL · v2.0 · TOP-VENUE SCIENTIFIC RIGOR</text>
+      <g transform="translate(1190, 80)">
+        <circle cx="0" cy="0" r="3.5" fill="#2997FF"/>
+        <circle cx="16" cy="0" r="3.5" fill="#34D399"/>
+        <circle cx="32" cy="0" r="3.5" fill="#AE8EFF"/>
+      </g>
+
+      <text x="396" y="152" fill="#F5F5F7" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans SC', sans-serif" font-size="41" font-weight="600" letter-spacing="-0.8">Dialectical Paper Writing</text>
+
+      <text x="398" y="196" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans SC', sans-serif" font-size="15.5">
+        <tspan fill="#E5E5EA" font-weight="500">Find where the argument breaks</tspan>
+        <tspan fill="#86868B" dx="6">·</tspan>
+        <tspan fill="#98989D" dx="6">Gate-0 Value Veto, Anti-Goodhart Guardrails &amp; Surgical Rebuttals</tspan>
+      </text>
+
+      <!-- Concentric Inner Bento Metric Tray -->
+      <rect x="396" y="234" width="832" height="92" rx="16" ry="16" fill="#0F1014" stroke="#FFFFFF" stroke-opacity="0.075" stroke-width="1"/>
+      <line x1="414" y1="234.5" x2="1210" y2="234.5" stroke="url(#tcatch-dpw-dark)" stroke-width="1"/>
+      <text x="418.0" y="257" fill="#86868B" font-family="'Fragment Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="10" letter-spacing="1.2">01 · GATE 0</text>
+      <text x="418.0" y="290" fill="#2997FF" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans SC', sans-serif" font-size="24" font-weight="600" letter-spacing="-0.5">Value First</text>
+      <text x="418.0" y="311" fill="#98989D" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', sans-serif" font-size="11.5">Rejects Thin Residuals</text>
+      <line x1="604.0" y1="252" x2="604.0" y2="308" stroke="#FFFFFF" stroke-opacity="0.075" stroke-width="1"/>
+      <text x="626.0" y="257" fill="#86868B" font-family="'Fragment Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="10" letter-spacing="1.2">02 · DUAL AXES</text>
+      <text x="626.0" y="290" fill="#F5F5F7" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans SC', sans-serif" font-size="24" font-weight="600" letter-spacing="-0.5">Sig vs Sound</text>
+      <text x="626.0" y="311" fill="#98989D" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', sans-serif" font-size="11.5">Anti-Goodhart Audits</text>
+      <line x1="812.0" y1="252" x2="812.0" y2="308" stroke="#FFFFFF" stroke-opacity="0.075" stroke-width="1"/>
+      <text x="834.0" y="257" fill="#86868B" font-family="'Fragment Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="10" letter-spacing="1.2">03 · CONTROLS</text>
+      <text x="834.0" y="290" fill="#F5F5F7" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans SC', sans-serif" font-size="24" font-weight="600" letter-spacing="-0.5">Pre-Registered</text>
+      <text x="834.0" y="311" fill="#98989D" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', sans-serif" font-size="11.5">GO / PIVOT / KILL</text>
+      <line x1="1020.0" y1="252" x2="1020.0" y2="308" stroke="#FFFFFF" stroke-opacity="0.075" stroke-width="1"/>
+      <text x="1042.0" y="257" fill="#86868B" font-family="'Fragment Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="10" letter-spacing="1.2">04 · REBUTTAL</text>
+      <text x="1042.0" y="290" fill="#F5F5F7" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans SC', sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5">W1 / Q1</text>
+      <text x="1042.0" y="311" fill="#98989D" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', sans-serif" font-size="11.5">Table-Driven Playbook</text>
+    </g>
+
+    <line x1="28" y1="1" x2="1252" y2="1" stroke="url(#catch-dpw-dark)" stroke-width="1"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="379" rx="24" ry="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+</svg>

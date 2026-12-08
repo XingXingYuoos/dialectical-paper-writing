@@ -1,22 +1,36 @@
 <p align="center">
-  <img src="assets/social-preview.svg" alt="辩证式论文写作 v2.0——找到科研论证断裂的位置" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg">
+    <img src="assets/hero-banner-light.svg" alt="辩证式论文写作 v2.0——找到科研论证断裂的位置" width="100%">
+  </picture>
 </p>
-
-# 辩证式论文写作（v2.0）
 
 <p align="center"><strong>面向真实需求筛查、预注册实验防偏、顶会克制写作、同行评审与 Rebuttal 的 Agent Skill。</strong></p>
 
-<p align="center"><strong>别再让 AI 把薄弱的科研逻辑写得更漂亮。先让它找出论证到底断在哪里。</strong></p>
+<p align="center"><em>别再让 AI 把薄弱的科研逻辑写得更漂亮。先让它找出论证到底断在哪里。</em></p>
+
+<div align="center">
+
+[English](README.md) &nbsp;/&nbsp; **简体中文**
+
+</div>
 
 <p align="center">
-  <a href="https://github.com/XingXingYuoos/dialectical-paper-writing/actions/workflows/tests.yml"><img alt="测试" src="https://github.com/XingXingYuoos/dialectical-paper-writing/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-16825D.svg"></a>
-  <img alt="版本 2.0" src="https://img.shields.io/badge/version-2.0-16825D.svg">
-  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-4F6BED.svg">
-  <img alt="中英文文档" src="https://img.shields.io/badge/docs-English%20%7C%20中文-7C3AED.svg">
+  <a href="https://github.com/XingXingYuoos/dialectical-paper-writing/actions/workflows/tests.yml"><img alt="测试" src="https://img.shields.io/github/actions/workflow/status/XingXingYuoos/dialectical-paper-writing/tests.yml?style=flat&label=Tests&labelColor=1D1D1F&color=0071E3"></a>
+  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/License-MIT-3A3A3C?style=flat&labelColor=1D1D1F"></a>
+  <img alt="版本 2.0" src="https://img.shields.io/badge/Version-2.0-0071E3?style=flat&labelColor=1D1D1F">
+  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-3A3A3C?style=flat&labelColor=1D1D1F">
+  <img alt="中英文文档" src="https://img.shields.io/badge/Docs-EN%20%7C%20ZH-3A3A3C?style=flat&labelColor=1D1D1F">
 </p>
 
-[English](README.md) · 简体中文
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-light.svg" width="100%" alt="">
+  </picture>
+</p>
 
 普通 AI 写作工具会问：“怎样让这段话更有说服力？”这个 Skill 会先追问两个更前置的问题：**这个问题在真实世界里真的有价值吗？现有证据真的支持这个主张吗？** 它先执行真实需求一票否决，再分离 `Significance` 与 `Soundness`，严防古德哈特坍塌，先重建科学骨架再动笔改文字。
 
